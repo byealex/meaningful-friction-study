@@ -13,6 +13,19 @@ class _StudySetupScreenState extends State<StudySetupScreen> {
   String _goal = '';
 
   void _startStudy() {
+    final participantId = Uri.base.queryParameters['participant'] ?? 'P01';
+    final match = RegExp(r'^P([0-9]+)$').firstMatch(participantId);
+    final participantNumber = int.tryParse(match?.group(1) ?? '');
+    if (participantNumber == null || participantNumber < 1) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('Open the study using your participant link.'),
+        ),
+      );
+      return;
+    }
+
+    initializeStudy(participantNumber);
     Navigator.push(
       context,
       MaterialPageRoute(
