@@ -1,4 +1,5 @@
-import 'package:app/screens/intro_screen.dart';
+import 'package:app/screens/study_consent_page.dart';
+import 'package:app/screens/study_setup_screen.dart';
 import 'package:flutter/material.dart';
 
 void main() {
@@ -27,7 +28,7 @@ class MyApp extends StatelessWidget {
           dynamicSchemeVariant: DynamicSchemeVariant.monochrome,
         ),
       ),
-      home: const StudySetupScreen(),
+      home: const StudyConsentPage(),
     );
   }
 }
