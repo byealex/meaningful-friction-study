@@ -1,3 +1,4 @@
+import 'package:app/study/study_controller.dart';
 import 'package:flutter/material.dart';
 
 class ExplicitConfirmation extends StatefulWidget {
@@ -43,7 +44,12 @@ class _ExplicitConfirmationState extends State<ExplicitConfirmation> {
         SizedBox(
           width: double.infinity,
           child: ElevatedButton(
-            onPressed: _response.trim().isNotEmpty ? widget.onConfirm : null,
+            onPressed: _response.trim().isNotEmpty
+                ? () {
+                    explicitReflection = _response.trim();
+                    widget.onConfirm();
+                  }
+                : null,
             style: ElevatedButton.styleFrom(
               backgroundColor: Colors.black,
               foregroundColor: Colors.white,

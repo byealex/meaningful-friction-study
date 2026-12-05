@@ -4,7 +4,6 @@ import 'package:app/study/study_controller.dart';
 import 'package:app/widgets/conditions/baseline_confirmation.dart';
 import 'package:app/widgets/conditions/explicit_confirmation.dart';
 import 'package:app/widgets/conditions/implicit_confirmation.dart';
-import 'package:app/widgets/conditions/post_commit_confirmation.dart';
 import 'package:flutter/material.dart';
 
 class GoalConfirmationScreen extends StatefulWidget {
@@ -60,13 +59,12 @@ class _GoalConfirmationScreenState extends State<GoalConfirmationScreen> {
   Widget _buildConditionBody() {
     switch (widget.condition) {
       case StudyCondition.baseline:
+      case StudyCondition.postCommit:
         return BaselineConfirmation(onConfirm: _confirmGoal);
       case StudyCondition.implicit:
         return ImplicitConfirmation(onConfirm: _confirmGoal);
       case StudyCondition.explicit:
         return ExplicitConfirmation(onConfirm: _confirmGoal);
-      case StudyCondition.postCommit:
-        return PostCommitConfirmation(onConfirm: _confirmGoal);
     }
   }
 
@@ -87,10 +85,6 @@ class _GoalConfirmationScreenState extends State<GoalConfirmationScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      // appBar: AppBar(
-      //   title: Text(widget.condition.name),
-      //   automaticallyImplyLeading: false,
-      // ),
       body: SafeArea(
         child: Padding(
           padding: const EdgeInsets.all(20),

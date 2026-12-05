@@ -1,4 +1,5 @@
 import 'package:app/screens/study_setup_screen.dart';
+import 'package:app/study/study_controller.dart';
 import 'package:flutter/material.dart';
 
 class StudyConsentPage extends StatefulWidget {
@@ -12,6 +13,7 @@ class _StudyConsentPageState extends State<StudyConsentPage> {
   bool _hasConsent = false;
 
   void _setupStudy() {
+    consentedAt = DateTime.now();
     Navigator.of(context).pushReplacement(
       MaterialPageRoute(builder: ((context) => StudySetupScreen())),
     );

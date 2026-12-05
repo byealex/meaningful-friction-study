@@ -9,13 +9,24 @@ const List<StudyCondition> conditions = [
 
 int currentConditionIndex = 0;
 int _startIndex = 0;
+String studyParticipantId = '';
+DateTime? consentedAt;
+String explicitReflection = '';
+
+final completedRounds = <int, Map<String, Object>>{};
 
 StudyCondition get currentCondition =>
     conditions[(_startIndex + currentConditionIndex) % conditions.length];
 
-void initializeStudy(int participantNumber) {
+void initializeStudy({
+  required int participantNumber,
+  required String participantId,
+}) {
   _startIndex = (participantNumber - 1) % conditions.length;
+  studyParticipantId = participantId;
   currentConditionIndex = 0;
+  explicitReflection = '';
+  completedRounds.clear();
 }
 
 bool get isLastCondition => currentConditionIndex == conditions.length - 1;
