@@ -72,10 +72,10 @@ class _StudyConsentPageState extends State<StudyConsentPage> {
                 const Text(
                   'If you have questions you may ask them at any time.',
                 ),
-                const SizedBox(height: 24),
+                const SizedBox(height: 16),
                 CheckboxListTile(
                   titleAlignment: ListTileTitleAlignment.top,
-                  horizontalTitleGap: 0,
+                  horizontalTitleGap: 8,
                   value: _hasConsent,
                   onChanged: (value) => setState(() {
                     _hasConsent = value ?? false;

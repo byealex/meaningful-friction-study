@@ -38,11 +38,11 @@ class _StudySetupScreenState extends State<StudySetupScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(),
       body: SafeArea(
         child: Padding(
-          padding: const EdgeInsets.all(20.0),
+          padding: const EdgeInsets.all(20),
           child: Column(
+            crossAxisAlignment: .start,
             mainAxisAlignment: .end,
             children: [
               Text(
@@ -50,13 +50,13 @@ class _StudySetupScreenState extends State<StudySetupScreen> {
                 style: Theme.of(context).textTheme.headlineLarge!
                     .copyWith(fontWeight: FontWeight.normal),
               ),
-              const SizedBox(height: 16),
-              const Text(
-                'You will experience four different ways of confirming a personal goal. After each interaction, you will answer a few short questions.',
-              ),
+              // const SizedBox(height: 16),
+              // const Text(
+              //   'You will experience four different ways of confirming a personal goal. After each interaction, you will answer a few short questions.',
+              // ),
               // const SizedBox(height: 16),
               Spacer(),
-              const Text('Think of a personal goal you would like to achieve.'),
+              const Text('Think of a goal you would like to achieve.'),
               const SizedBox(height: 16),
               TextField(
                 minLines: 2,
@@ -66,7 +66,7 @@ class _StudySetupScreenState extends State<StudySetupScreen> {
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(8.0),
                   ),
-                  hintText: 'Enter your goal here',
+                  hintText: 'Enter your goal here...',
                 ),
                 onChanged: (value) {
                   setState(() {

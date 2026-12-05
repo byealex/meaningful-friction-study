@@ -72,7 +72,7 @@ class _ImplicitConfirmationState extends State<ImplicitConfirmation>
                   ),
                   Center(
                     child: Text(
-                      'Confirm goal',
+                      'Hold to confirm',
                       style: Theme.of(context).textTheme.labelLarge
                           ?.copyWith(color: Colors.white),
                     ),

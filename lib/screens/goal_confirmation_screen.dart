@@ -87,10 +87,10 @@ class _GoalConfirmationScreenState extends State<GoalConfirmationScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: Text(widget.condition.name),
-        automaticallyImplyLeading: false,
-      ),
+      // appBar: AppBar(
+      //   title: Text(widget.condition.name),
+      //   automaticallyImplyLeading: false,
+      // ),
       body: SafeArea(
         child: Padding(
           padding: const EdgeInsets.all(20),
