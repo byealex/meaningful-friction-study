@@ -13,9 +13,28 @@ class _StudyConsentPageState extends State<StudyConsentPage> {
   bool _hasConsent = false;
 
   void _setupStudy() {
+    final participantId = Uri.base.queryParameters['participant'];
+    final match = RegExp(r'^P([0-9]+)$').firstMatch(participantId ?? '');
+    final participantNumber = int.tryParse(match?.group(1) ?? '');
+    if (participantId == null ||
+        participantNumber == null ||
+        participantNumber < 1) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('Open the study using your participant link.'),
+        ),
+      );
+      return;
+    }
+
     consentedAt = DateTime.now();
     Navigator.of(context).pushReplacement(
-      MaterialPageRoute(builder: ((context) => StudySetupScreen())),
+      MaterialPageRoute(
+        builder: ((context) => StudySetupScreen(
+          participantNumber: participantNumber,
+          participantId: participantId,
+        )),
+      ),
     );
   }
 

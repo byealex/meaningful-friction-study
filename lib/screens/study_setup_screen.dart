@@ -3,7 +3,14 @@ import 'package:app/study/study_controller.dart';
 import 'package:flutter/material.dart';
 
 class StudySetupScreen extends StatefulWidget {
-  const StudySetupScreen({super.key});
+  const StudySetupScreen({
+    super.key,
+    required this.participantNumber,
+    required this.participantId,
+  });
+
+  final int participantNumber;
+  final String participantId;
 
   @override
   State<StudySetupScreen> createState() => _StudySetupScreenState();
@@ -13,24 +20,11 @@ class _StudySetupScreenState extends State<StudySetupScreen> {
   String _goal = '';
 
   void _startStudy() {
-    final participantId = Uri.base.queryParameters['participant'];
-    final match = RegExp(r'^P([0-9]+)$').firstMatch(participantId ?? '');
-    final participantNumber = int.tryParse(match?.group(1) ?? '');
-    if (participantId == null ||
-        participantNumber == null ||
-        participantNumber < 1) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Open the study using your participant link.'),
-        ),
-      );
-      return;
-    }
-
     initializeStudy(
-      participantNumber: participantNumber,
-      participantId: participantId,
+      participantNumber: widget.participantNumber,
+      participantId: widget.participantId,
     );
+
     Navigator.push(
       context,
       MaterialPageRoute(
