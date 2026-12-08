@@ -57,7 +57,7 @@ class _StudyConsentPageState extends State<StudyConsentPage> {
                 ),
                 const SizedBox(height: 8),
                 const Text(
-                  'I\'m studying how people experience different ways of confirming a personal goal as part of my thesis at USTP. The study takes about [X minutes].',
+                  'I\'m studying how people experience different ways of confirming a personal goal as part of my thesis at USTP. The prototype tasks take about three minutes.',
                 ),
                 const SizedBox(height: 24),
                 Text(
@@ -87,11 +87,26 @@ class _StudyConsentPageState extends State<StudyConsentPage> {
                 ),
                 const SizedBox(height: 8),
                 const Text(
-                  'You can stop the study at any time. Responses you\'ve already submitted may have been saved. To ask about removing your responses, email cc241018@ustp-students.at with your participant code.',
+                  'You can stop at any time by closing this page. '
+                  'If you leave before tapping Submit on the final questionnaire, '
+                  'your responses will not be saved.',
+                ),
+                const SizedBox(height: 16),
+                const Text(
+                  'If you have questions about the study or would like to request removal '
+                  'of your submitted responses, email cc241018@ustp-students.at. '
+                  'For a removal request, please include your participant code so I can '
+                  'find your responses.',
                 ),
                 const SizedBox(height: 24),
+                Text(
+                  'Follow-up interview',
+                  style: Theme.of(context).textTheme.titleMedium!
+                      .copyWith(fontWeight: FontWeight.normal),
+                ),
+                const SizedBox(height: 8),
                 const Text(
-                  'If you have questions you may ask them at any time.',
+                  'This consent covers the prototype tasks and your app responses. I\'ll ask separately about the interview and audio recording.',
                 ),
                 const SizedBox(height: 16),
                 CheckboxListTile(
@@ -104,7 +119,7 @@ class _StudyConsentPageState extends State<StudyConsentPage> {
                   controlAffinity: ListTileControlAffinity.leading,
                   contentPadding: EdgeInsets.zero,
                   title: const Text(
-                    'I\'ve read the study information and voluntarily agree to take part. I agree to the collection and use of my responses as described above.',
+                    'I\'ve read the study information and voluntarily agree to take part in the prototype tasks and to the use of my app responses as described above.',
                     style: TextStyle(fontSize: 14),
                   ),
                 ),
